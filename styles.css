@@ -1,0 +1,718 @@
+/* CSS Variables */
+:root {
+    --primary-color: #1a5f4a;
+    --primary-light: #2d8b6f;
+    --primary-dark: #0d3d2e;
+    --secondary-color: #c9a227;
+    --secondary-light: #e5c04d;
+    --background-color: #f5f3ef;
+    --card-background: #ffffff;
+    --text-primary: #1a1a2e;
+    --text-secondary: #4a4a68;
+    --text-muted: #8a8a9a;
+    --border-color: #e0ddd5;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --font-arabic: 'Amiri', serif;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* App Container */
+.app-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 24px 20px;
+    margin: 0 -16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+}
+
+.logo h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.tagline {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Main Content */
+.main-content {
+    padding: 20px 0;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Location Section */
+.location-section {
+    margin-bottom: 20px;
+}
+
+.location-card {
+    background: var(--card-background);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.location-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.location-icon {
+    font-size: 1.5rem;
+}
+
+.location-info h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.date {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.hijri-date {
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    font-family: var(--font-arabic);
+}
+
+.locate-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s ease;
+}
+
+.locate-btn:hover {
+    background: var(--primary-light);
+}
+
+/* Current Prayer Section */
+.current-prayer-section {
+    margin-bottom: 24px;
+}
+
+.current-prayer-card {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.current-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    margin-bottom: 8px;
+}
+
+.current-prayer-name {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.time-remaining {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+
+.countdown {
+    font-size: 1.4rem;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+/* Prayer Times Grid */
+.prayer-times-section {
+    margin-bottom: 28px;
+}
+
+.prayer-times-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.prayer-card {
+    background: var(--card-background);
+    border-radius: var(--radius-md);
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.prayer-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.prayer-card.active {
+    border-color: var(--primary-color);
+    background: linear-gradient(180deg, rgba(26, 95, 74, 0.05) 0%, rgba(26, 95, 74, 0.1) 100%);
+}
+
+.prayer-card.next {
+    border-color: var(--secondary-color);
+}
+
+.prayer-icon {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.prayer-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.prayer-time {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Masjid Section */
+.masjid-section {
+    margin-bottom: 28px;
+}
+
+.masjid-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.find-btn {
+    background: var(--secondary-color);
+    color: var(--text-primary);
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.find-btn:hover {
+    background: var(--secondary-light);
+    transform: translateY(-1px);
+}
+
+.radius-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.radius-control label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.radius-control select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    background: var(--card-background);
+    cursor: pointer;
+}
+
+/* Map Container */
+.map-container {
+    background: var(--card-background);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+}
+
+#map {
+    height: 350px;
+    width: 100%;
+}
+
+/* Masjid List */
+.masjid-list {
+    background: var(--card-background);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.masjid-placeholder {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px;
+}
+
+.masjid-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.2s ease;
+    cursor: pointer;
+}
+
+.masjid-item:last-child {
+    border-bottom: none;
+}
+
+.masjid-item:hover {
+    background: rgba(26, 95, 74, 0.05);
+    border-radius: var(--radius-sm);
+}
+
+.masjid-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.masjid-info {
+    flex: 1;
+}
+
+.masjid-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.masjid-address {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.masjid-distance {
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.masjid-directions {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.masjid-directions:hover {
+    background: var(--primary-light);
+}
+
+/* Qibla Section */
+.qibla-section {
+    margin-bottom: 28px;
+}
+
+.qibla-card {
+    background: var(--card-background);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.qibla-compass {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f0f0f0, #ffffff);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), var(--shadow-sm);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.compass-arrow {
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 50px solid var(--primary-color);
+    position: absolute;
+    transform-origin: center bottom;
+    transition: transform 0.5s ease;
+}
+
+.compass-arrow::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 30px solid var(--text-muted);
+    left: -8px;
+    top: 50px;
+}
+
+.compass-label {
+    position: absolute;
+    top: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.qibla-info {
+    text-align: center;
+}
+
+.qibla-info p:first-child {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.qibla-degrees {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.qibla-distance {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 24px 16px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 20px;
+}
+
+.footer p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-overlay p {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Leaflet Custom Styles */
+.leaflet-popup-content-wrapper {
+    border-radius: var(--radius-sm);
+}
+
+.leaflet-popup-content {
+    margin: 12px 16px;
+}
+
+.popup-content h4 {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.popup-content p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.popup-content a {
+    color: var(--primary-color);
+    font-size: 0.85rem;
+}
+
+/* Custom Marker Styles */
+.user-marker {
+    background: var(--primary-color);
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: var(--shadow-md);
+}
+
+.masjid-marker {
+    font-size: 24px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .prayer-times-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .location-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .location-header {
+        flex-direction: column;
+    }
+
+    .masjid-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .find-btn {
+        justify-content: center;
+    }
+
+    .qibla-card {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #map {
+        height: 280px;
+    }
+
+    .current-prayer-name {
+        font-size: 1.8rem;
+    }
+
+    .logo h1 {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .prayer-times-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .prayer-card {
+        padding: 12px 8px;
+    }
+
+    .prayer-icon {
+        font-size: 1.5rem;
+    }
+
+    .prayer-time {
+        font-size: 1rem;
+    }
+}
+
+/* Dark Mode Support (optional) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-color: #1a1a2e;
+        --card-background: #252540;
+        --text-primary: #f0f0f5;
+        --text-secondary: #b0b0c0;
+        --text-muted: #707085;
+        --border-color: #3a3a55;
+    }
+
+    .header {
+        background: linear-gradient(135deg, var(--primary-dark) 0%, #061a12 100%);
+    }
+
+    .loading-overlay {
+        background: rgba(26, 26, 46, 0.95);
+    }
+
+    .qibla-compass {
+        background: linear-gradient(145deg, #202035, #2a2a48);
+    }
+
+    .radius-control select {
+        color: var(--text-primary);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header {
+        background: white;
+        color: black;
+    }
+
+    .locate-btn,
+    .find-btn,
+    .masjid-directions,
+    .map-container,
+    .qibla-section {
+        display: none;
+    }
+
+    .prayer-card {
+        border: 1px solid #ccc;
+    }
+}
